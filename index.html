@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi novia?</title>
+  <style>
+    :root {
+      --fondo: #ffe8f1;
+      --rosa: #ff8fb0;
+      --rosa-claro: #ffd7e4;
+      --marfil: #fff4f8;
+      --text: #5a314f;
+      --shadow: rgba(122, 47, 88, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #fff1f8 0%, var(--fondo) 70%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      background: linear-gradient(145deg, #fff8fc, #ffe8f1);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 32px;
+      box-shadow: 0 24px 50px var(--shadow);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      filter: blur(18px);
+    }
+
+    .icon {
+      font-size: 3rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 32px;
+      color: #7f4a70;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      position: relative;
+      min-height: 84px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 14px 28px rgba(132, 43, 92, 0.12);
+      position: relative;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff8fb0, #ff5e8f);
+      color: white;
+      min-width: 130px;
+    }
+
+    .no {
+      background: #fff3f8;
+      color: #b95884;
+      min-width: 130px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      color: #7a3a6e;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(12px);
+    }
+
+    .message.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">💌</div>
+    <h1>¿Quieres ser mi novia?</h1>
+    <p>Un pequeño mensaje con corazón para ti. Pulsa "Sí" si también quieres este cuento encantador conmigo.</p>
+    <div class="buttons" id="buttonGroup">
+      <button class="yes" id="yesButton">Sí</button>
+      <button class="no" id="noButton">No</button>
+    </div>
+    <div class="message" id="resultMessage"></div>
+  </div>
+
+  <script>
+    const noButton = document.getElementById('noButton');
+    const yesButton = document.getElementById('yesButton');
+    const buttonGroup = document.getElementById('buttonGroup');
+    const message = document.getElementById('resultMessage');
+
+    let moveCount = 0;
+
+    function moveNoButton() {
+      const maxX = 180;
+      const maxY = 90;
+      const x = (Math.random() * 2 - 1) * maxX;
+      const y = (Math.random() * 2 - 1) * maxY;
+      noButton.style.transform = `translate(${x}px, ${y}px)`;
+
+      moveCount += 1;
+      if (moveCount > 4) {
+        noButton.textContent = '¡No puedo!';
+      }
+    }
+
+    noButton.addEventListener('mouseenter', moveNoButton);
+    noButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      moveNoButton();
+    });
+
+    yesButton.addEventListener('click', () => {
+      buttonGroup.classList.add('hidden');
+      message.textContent = '¡Sabía que dirías que sí! Eres muy hermosa ❤️';
+      message.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
